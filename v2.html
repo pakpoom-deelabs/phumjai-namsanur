@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phumjai Namsanur — Specialty Coffee · Bangkok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream:   #f0ebe2;
+      --black:   #0d0d0d;
+      --charcoal:#1c1c1c;
+      --grey:    #58574f;
+      --glite:   #a9a8a0;
+      --border:  rgba(13,13,13,.12);
+      --serif:   'Cormorant', Georgia, serif;
+      --sans:    'Outfit', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--cream);
+      color: var(--black);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { text-decoration: none; color: inherit; }
+
+    /* ── CURSOR ── */
+    #cur {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--black);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .25s, height .25s, background .25s;
+      mix-blend-mode: multiply;
+    }
+    #cur.big {
+      width: 36px; height: 36px;
+      background: rgba(13,13,13,.15);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 200;
+      height: 68px;
+      padding: 0 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.opaque { background: var(--cream); border-color: var(--border); }
+
+    .logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .logo small {
+      display: block;
+      font-family: var(--sans);
+      font-size: .58rem;
+      font-weight: 300;
+      letter-spacing: .3em;
+      color: var(--glite);
+      margin-top: 1px;
+    }
+
+    .nav-list { list-style: none; display: flex; gap: 2.5rem; align-items: center; }
+    .nav-list a {
+      font-size: .66rem;
+      font-weight: 300;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-list a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--black);
+      transition: width .3s;
+    }
+    .nav-list a:hover::after { width: 100%; }
+
+    .nav-btn {
+      padding: .42rem 1.1rem;
+      border: 1px solid var(--black);
+      font-size: .66rem;
+      font-weight: 300;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      transition: background .3s, color .3s;
+    }
+    .nav-btn:hover { background: var(--black); color: var(--cream); }
+    .nav-btn::after { display: none !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 55% 45%;
+    }
+
+    .hero-l {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 9rem 4rem 5rem 3.5rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+
+    .hero-dateline {
+      position: absolute;
+      top: 5.5rem; left: 3.5rem; right: 4rem;
+      display: flex;
+      justify-content: space-between;
+    }
+    .hero-dateline span {
+      font-size: .58rem;
+      font-weight: 300;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--glite);
+    }
+    .hero-dateline::after {
+      content: '';
+      position: absolute;
+      bottom: -1rem; left: 0; right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .h1 {
+      font-family: var(--serif);
+      font-size: clamp(4.5rem, 8.5vw, 9.5rem);
+      line-height: .9;
+      letter-spacing: -.02em;
+      font-weight: 300;
+    }
+    .h1 .bold   { font-weight: 700; }
+    .h1 .italic { font-style: italic; }
+    .h1 .outline {
+      -webkit-text-stroke: 1.5px var(--black);
+      color: transparent;
+    }
+
+    .hero-foot {
+      margin-top: 3.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .hero-attrs { display: flex; flex-direction: column; gap: .55rem; }
+    .hero-attr {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      font-size: .7rem;
+      font-weight: 300;
+      color: var(--grey);
+    }
+    .hero-attr::before {
+      content: '';
+      width: 18px; height: 1px;
+      background: var(--glite);
+      flex-shrink: 0;
+    }
+
+    .scroll-ind {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      font-size: .55rem;
+      font-weight: 300;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      color: var(--glite);
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: var(--glite);
+      animation: pulse-line 2s ease-in-out infinite;
+    }
+    @keyframes pulse-line {
+      0%,100% { transform: scaleY(1); opacity: 1; }
+      50%      { transform: scaleY(.4); opacity: .3; }
+    }
+
+    .hero-r {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-r img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .hero-r-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(13,13,13,.25) 0%, transparent 55%);
+    }
+    .hero-num {
+      position: absolute;
+      bottom: 2rem; right: 2.5rem;
+      font-family: var(--serif);
+      font-size: 9rem;
+      font-weight: 300;
+      line-height: 1;
+      color: rgba(240,235,226,.2);
+      letter-spacing: -.04em;
+      pointer-events: none;
+    }
+
+    /* ── TICKER ── */
+    .ticker {
+      background: var(--black);
+      padding: .82rem 0;
+      overflow: hidden;
+    }
+    .ticker-track {
+      display: flex;
+      animation: tick 32s linear infinite;
+      white-space: nowrap;
+    }
+    .t-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.4rem;
+      padding: 0 1.4rem;
+      font-size: .58rem;
+      font-weight: 300;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,.65);
+      flex-shrink: 0;
+    }
+    .t-dot {
+      width: 3px; height: 3px;
+      background: rgba(240,235,226,.3);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes tick {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ── SHARED SECTION LABEL ── */
+    .sec-label {
+      font-size: .57rem;
+      font-weight: 300;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--glite);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .sec-label::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: var(--border);
+    }
+
+    /* ── PHILOSOPHY ── */
+    .philosophy {
+      padding: 7rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 6rem;
+    }
+
+    .phil-heading {
+      font-family: var(--serif);
+      font-size: clamp(3rem, 4.5vw, 5.2rem);
+      font-weight: 300;
+      line-height: 1.07;
+      margin-bottom: 2.5rem;
+    }
+    .phil-heading em { font-style: italic; }
+
+    .phil-body {
+      font-size: .87rem;
+      line-height: 2;
+      font-weight: 300;
+      color: var(--grey);
+      max-width: 44ch;
+    }
+
+    .phil-img-wrap {
+      overflow: hidden;
+      flex: 1;
+      min-height: 380px;
+    }
+    .phil-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .9s ease;
+    }
+    .phil-img-wrap:hover img { transform: scale(1.04); }
+
+    .phil-r { display: flex; flex-direction: column; }
+
+    .phil-stats {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--border);
+    }
+    .phil-stat {
+      padding: 1.5rem 1rem 1.5rem 0;
+      border-right: 1px solid var(--border);
+    }
+    .phil-stat:last-child { border-right: none; }
+    .stat-n {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: .35rem;
+    }
+    .stat-l {
+      font-size: .58rem;
+      font-weight: 300;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--glite);
+      line-height: 1.6;
+    }
+
+    /* ── QUOTE ── */
+    .quote-sec {
+      height: 70vh;
+      position: relative;
+      overflow: hidden;
+    }
+    .quote-sec img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .quote-overlay {
+      position: absolute; inset: 0;
+      background: rgba(13,13,13,.48);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem;
+      color: var(--cream);
+    }
+    .quote-eye {
+      font-size: .58rem;
+      font-weight: 300;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,.5);
+      margin-bottom: 1.5rem;
+    }
+    .quote-text {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4.5vw, 5rem);
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.1;
+      max-width: 18ch;
+      margin-bottom: 2rem;
+    }
+    .quote-rule { width: 48px; height: 1px; background: rgba(240,235,226,.35); }
+
+    /* ── MENU ── */
+    .menu-sec {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 7rem 3.5rem;
+    }
+    .menu-sec .sec-label { color: rgba(240,235,226,.28); }
+    .menu-sec .sec-label::after { background: rgba(240,235,226,.08); }
+
+    .menu-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      margin-bottom: 4.5rem;
+      padding-bottom: 4.5rem;
+      border-bottom: 1px solid rgba(240,235,226,.08);
+    }
+    .menu-title {
+      font-family: var(--serif);
+      font-size: clamp(3.5rem, 5.5vw, 6.5rem);
+      font-weight: 300;
+      line-height: .93;
+    }
+    .menu-title em { font-style: italic; }
+    .menu-intro {
+      font-size: .84rem;
+      line-height: 1.9;
+      font-weight: 300;
+      color: rgba(240,235,226,.52);
+      max-width: 44ch;
+    }
+
+    .menu-cols {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+    }
+    .menu-col {
+      padding-right: 3rem;
+      border-right: 1px solid rgba(240,235,226,.07);
+    }
+    .menu-col:not(:first-child) { padding-left: 3rem; }
+    .menu-col:last-child { border-right: none; padding-right: 0; }
+
+    .col-head {
+      font-size: .57rem;
+      font-weight: 300;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,.28);
+      margin-bottom: 2rem;
+    }
+    .m-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: .95rem 0;
+      border-bottom: 1px solid rgba(240,235,226,.05);
+    }
+    .m-item:last-child { border-bottom: none; }
+    .m-name {
+      font-family: var(--serif);
+      font-size: 1.22rem;
+      font-weight: 300;
+    }
+    .m-desc {
+      font-size: .6rem;
+      font-weight: 300;
+      color: rgba(240,235,226,.33);
+      letter-spacing: .06em;
+      margin-top: .18rem;
+    }
+    .m-price {
+      font-size: .7rem;
+      font-weight: 300;
+      color: rgba(240,235,226,.42);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    /* ── SPACE ── */
+    .space-sec {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 90vh;
+    }
+    .space-img { overflow: hidden; }
+    .space-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+    .space-img:hover img { transform: scale(1.04); }
+
+    .space-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4.5rem;
+      border-left: 1px solid var(--border);
+    }
+    .space-heading {
+      font-family: var(--serif);
+      font-size: clamp(2.5rem, 3.5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+    }
+    .space-heading em { font-style: italic; }
+    .space-body {
+      font-size: .86rem;
+      line-height: 1.95;
+      font-weight: 300;
+      color: var(--grey);
+      max-width: 42ch;
+      margin-bottom: 3rem;
+    }
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: .66rem;
+      font-weight: 400;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .arrow-line {
+      width: 40px; height: 1px;
+      background: var(--black);
+      transition: width .3s;
+    }
+    .arrow-link:hover .arrow-line { width: 70px; }
+
+    /* ── VISIT ── */
+    .visit {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .visit-cell {
+      padding: 5rem 3.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .visit-cell:last-child { border-right: none; }
+    .visit-label {
+      font-size: .57rem;
+      font-weight: 300;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--glite);
+      margin-bottom: 1.5rem;
+    }
+    .visit-heading {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+    .visit-body {
+      font-size: .8rem;
+      line-height: 1.85;
+      font-weight: 300;
+      color: var(--grey);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      color: var(--cream);
+      padding: 5.5rem 3.5rem 3rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 5rem;
+      padding-bottom: 4rem;
+      border-bottom: 1px solid rgba(240,235,226,.08);
+      margin-bottom: 2.5rem;
+    }
+    .f-brand {
+      font-family: var(--serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .f-tagline {
+      font-size: .77rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(240,235,226,.42);
+      max-width: 30ch;
+    }
+    .f-head {
+      font-size: .56rem;
+      font-weight: 300;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: rgba(240,235,226,.3);
+      margin-bottom: 1.5rem;
+    }
+    .f-col ul { list-style: none; display: flex; flex-direction: column; gap: .7rem; }
+    .f-col ul a {
+      font-size: .79rem;
+      font-weight: 300;
+      color: rgba(240,235,226,.58);
+      transition: color .2s;
+    }
+    .f-col ul a:hover { color: var(--cream); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .f-copy {
+      font-size: .6rem;
+      font-weight: 300;
+      letter-spacing: .1em;
+      color: rgba(240,235,226,.22);
+    }
+
+    /* ── ANIMATIONS ── */
+    .fi {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+    .fi.on { opacity: 1; transform: translateY(0); }
+    .fi[data-d="1"] { transition-delay: .1s; }
+    .fi[data-d="2"] { transition-delay: .2s; }
+    .fi[data-d="3"] { transition-delay: .3s; }
+    .fi[data-d="4"] { transition-delay: .4s; }
+    .fi[data-d="5"] { transition-delay: .5s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 0 1.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-r { height: 55vh; }
+      .philosophy { grid-template-columns: 1fr; gap: 3rem; padding: 5rem 1.5rem; }
+      .menu-sec { padding: 5rem 1.5rem; }
+      .menu-head { grid-template-columns: 1fr; gap: 2rem; }
+      .menu-cols { grid-template-columns: 1fr; }
+      .menu-col { border-right: none; border-bottom: 1px solid rgba(240,235,226,.07); padding: 2rem 0; }
+      .menu-col:not(:first-child) { padding-left: 0; }
+      .space-sec { grid-template-columns: 1fr; }
+      .space-img { height: 55vh; }
+      .space-content { border-left: none; border-top: 1px solid var(--border); padding: 4rem 1.5rem; }
+      .visit { grid-template-columns: 1fr; }
+      .visit-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cur"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">
+    Phumjai Namsanur
+    <small>Specialty Coffee · Bangkok</small>
+  </a>
+  <ul class="nav-list">
+    <li><a href="#philosophy">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#space">Space</a></li>
+    <li><a href="#visit" class="nav-btn">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-l">
+    <div class="hero-dateline">
+      <span>Bangkok · Silom Road</span>
+      <span>Est. 2019 — Specialty Coffee</span>
+    </div>
+    <h1 class="h1">
+      <span class="bold">Coffee</span><br>
+      <span class="italic">is an</span><br>
+      <span class="outline">art form.</span>
+    </h1>
+    <div class="hero-foot">
+      <div class="hero-attrs">
+        <div class="hero-attr">Single-origin beans, small-batch roasted</div>
+        <div class="hero-attr">Precision brewing across four methods</div>
+        <div class="hero-attr">Open daily, 7:00 – 21:00</div>
+      </div>
+      <div class="scroll-ind">
+        <div class="scroll-line"></div>
+        <span>Scroll</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img
+      src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200&h=1400&fit=crop&auto=format&q=90"
+      alt="Latte art"
+    >
+    <div class="hero-r-overlay"></div>
+    <span class="hero-num">01</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="philosophy">
+  <div>
+    <div class="sec-label">01 — Our Philosophy</div>
+    <h2 class="phil-heading fi">
+      Where precision<br>meets <em>pleasure.</em>
+    </h2>
+    <p class="phil-body fi" data-d="2">
+      At Phumjai Namsanur, we believe great coffee begins long before the cup.
+      We source single-origin beans from elevated farms across Southeast Asia and
+      northern Thailand, roasting in small batches to honour the character of each
+      harvest. The result is a drink that doesn't simply wake you — it moves you.
+    </p>
+  </div>
+  <div class="phil-r">
+    <div class="phil-img-wrap fi" data-d="1">
+      <img
+        src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=800&h=1000&fit=crop&auto=format&q=90"
+        alt="Specialty coffee"
+      >
+    </div>
+    <div class="phil-stats">
+      <div class="phil-stat fi" data-d="2">
+        <div class="stat-n">12+</div>
+        <div class="stat-l">Single-origin<br>selections</div>
+      </div>
+      <div class="phil-stat fi" data-d="3">
+        <div class="stat-n">04</div>
+        <div class="stat-l">Brewing<br>methods</div>
+      </div>
+      <div class="phil-stat fi" data-d="4">
+        <div class="stat-n">∞</div>
+        <div class="stat-l">Reasons<br>to return</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FULL-BLEED -->
+<div class="quote-sec">
+  <img
+    src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1800&h=900&fit=crop&auto=format&q=90"
+    alt="Coffee atmosphere"
+  >
+  <div class="quote-overlay">
+    <p class="quote-eye">The Phumjai Experience</p>
+    <p class="quote-text">"A place between thought and taste."</p>
+    <div class="quote-rule"></div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="sec-label">02 — Our Offerings</div>
+  <div class="menu-head">
+    <h2 class="menu-title fi">Every sip,<br><em>considered.</em></h2>
+    <p class="menu-intro fi" data-d="2">
+      Our menu is built around restraint — each item present because it belongs,
+      not because it fills a line. Seasonal specials rotate with the harvest calendar.
+    </p>
+  </div>
+  <div class="menu-cols">
+
+    <div class="menu-col fi">
+      <div class="col-head">Espresso Bar</div>
+      <div class="m-item">
+        <div><div class="m-name">Ristretto</div><div class="m-desc">Concentrated · Intense · Brief</div></div>
+        <div class="m-price">฿85</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Cortado</div><div class="m-desc">Equal parts espresso &amp; warm milk</div></div>
+        <div class="m-price">฿110</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Flat White</div><div class="m-desc">Velvety micro-foam, bold base</div></div>
+        <div class="m-price">฿130</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Signature Black</div><div class="m-desc">House blend, double extraction</div></div>
+        <div class="m-price">฿120</div>
+      </div>
+    </div>
+
+    <div class="menu-col fi" data-d="2">
+      <div class="col-head">Filter &amp; Pour</div>
+      <div class="m-item">
+        <div><div class="m-name">V60 Pour Over</div><div class="m-desc">Single origin, brewed to order</div></div>
+        <div class="m-price">฿160</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Cold Brew</div><div class="m-desc">18-hour steep, smooth finish</div></div>
+        <div class="m-price">฿145</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Aeropress</div><div class="m-desc">Clean · Rich · Versatile</div></div>
+        <div class="m-price">฿140</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Siphon</div><div class="m-desc">Theatrical brew, pure clarity</div></div>
+        <div class="m-price">฿180</div>
+      </div>
+    </div>
+
+    <div class="menu-col fi" data-d="4">
+      <div class="col-head">Seasonal Signatures</div>
+      <div class="m-item">
+        <div><div class="m-name">Yuzu Espresso</div><div class="m-desc">Citrus-forward, bright acidity</div></div>
+        <div class="m-price">฿155</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Pandan Latte</div><div class="m-desc">Southeast Asian warmth</div></div>
+        <div class="m-price">฿150</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Black Sesame Cold</div><div class="m-desc">Nutty undertones, midnight finish</div></div>
+        <div class="m-price">฿165</div>
+      </div>
+      <div class="m-item">
+        <div><div class="m-name">Thai Taro Float</div><div class="m-desc">Paired with single-origin shot</div></div>
+        <div class="m-price">฿175</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SPACE -->
+<div class="space-sec" id="space">
+  <div class="space-img">
+    <img
+      src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200&h=1400&fit=crop&auto=format&q=90"
+      alt="Coffee shop interior"
+    >
+  </div>
+  <div class="space-content">
+    <div class="sec-label">03 — The Space</div>
+    <h2 class="space-heading fi">
+      Designed for<br>deep focus &amp;<br><em>slow mornings.</em>
+    </h2>
+    <p class="space-body fi" data-d="2">
+      Our interiors strip away noise — not just auditory, but visual.
+      Natural materials, filtered light, and the gentle ritual of a well-made drink
+      create the conditions for your best thinking, or your most restful pause.
+      Every detail is deliberate; nothing is incidental.
+    </p>
+    <a href="#visit" class="arrow-link fi" data-d="3">
+      <div class="arrow-line"></div>
+      Plan your visit
+    </a>
+  </div>
+</div>
+
+<!-- VISIT -->
+<div class="visit" id="visit">
+  <div class="visit-cell fi">
+    <div class="visit-label">Location</div>
+    <div class="visit-heading">Bangkok,<br>Silom Road</div>
+    <p class="visit-body">123 Silom Road, Bangrak<br>Bangkok 10500, Thailand</p>
+  </div>
+  <div class="visit-cell fi" data-d="2">
+    <div class="visit-label">Hours</div>
+    <div class="visit-heading">Open<br>Daily</div>
+    <p class="visit-body">Mon – Fri: 07:00 – 21:00<br>Sat – Sun: 08:00 – 22:00</p>
+  </div>
+  <div class="visit-cell fi" data-d="4">
+    <div class="visit-label">Contact</div>
+    <div class="visit-heading">Get in<br>touch</div>
+    <p class="visit-body">hello@phumjainamsanur.co<br>+66 2 123 4567</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="f-brand">Phumjai<br>Namsanur</div>
+      <p class="f-tagline">A modern coffee shop where craft, culture, and contemplation meet. Bangkok's home for specialty coffee.</p>
+    </div>
+    <div class="f-col">
+      <div class="f-head">Explore</div>
+      <ul>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Sourcing</a></li>
+        <li><a href="#">Events</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-head">Community</div>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Newsletter</a></li>
+        <li><a href="#">Workshops</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <div class="f-head">Visit</div>
+      <ul>
+        <li><a href="#">Directions</a></li>
+        <li><a href="#">Reserve a Table</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Gift Cards</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="f-copy">© 2026 Phumjai Namsanur. All rights reserved.</p>
+    <p class="f-copy">Silom Road, Bangkok · Specialty Coffee since 2019</p>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cur = document.getElementById('cur');
+  document.addEventListener('mousemove', e => {
+    cur.style.left = e.clientX + 'px';
+    cur.style.top  = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => cur.classList.add('big'));
+    el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+  });
+
+  // NAV opacity on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('opaque', window.scrollY > 40);
+  }, { passive: true });
+
+  // TICKER build
+  const words = [
+    'Single Origin','Specialty Coffee','Bangkok','Small-Batch Roast',
+    'Phumjai Namsanur','Crafted with Care','Pour Over','Cold Brew',
+    'Modern Café','Silom Road','Est. 2019','Seasonal Selections'
+  ];
+  const track = document.getElementById('tickerTrack');
+  [...words, ...words].forEach(w => {
+    const s = document.createElement('span');
+    s.className = 't-item';
+    s.innerHTML = `<span class="t-dot"></span>${w}`;
+    track.appendChild(s);
+  });
+
+  // SCROLL REVEAL
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('on');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fi').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

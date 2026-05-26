@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phumjai Namsanur — Specialty Coffee</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:      #050505;
+  --deep:     #0e0e0e;
+  --surface:  #161616;
+  --edge:     #242424;
+  --wire:     #303030;
+  --ash:      #888;
+  --mist:     #bbb;
+  --paper:    #f0ede8;
+  --gold:     #c2a05a;
+  --gold-dim: rgba(194,160,90,.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ─── GRAIN ─────────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  opacity: .45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='.08'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ─── CURSOR ─────────────────────────────────────────── */
+#cur-dot {
+  position: fixed; top: 0; left: 0;
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  pointer-events: none;
+  z-index: 9990;
+  transform: translate(-50%,-50%);
+  transition: width .25s, height .25s;
+  mix-blend-mode: difference;
+}
+#cur-ring {
+  position: fixed; top: 0; left: 0;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(240,237,232,.35);
+  pointer-events: none;
+  z-index: 9989;
+  transform: translate(-50%,-50%);
+  transition: width .3s, height .3s, opacity .3s;
+}
+body.hovering #cur-dot { width: 14px; height: 14px; }
+body.hovering #cur-ring { width: 52px; height: 52px; }
+
+/* ─── NAV ─────────────────────────────────────────────── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 800;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 36px 56px;
+  mix-blend-mode: difference;
+}
+.nav-brand {
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .3em; text-transform: uppercase;
+  color: var(--paper); text-decoration: none;
+}
+.nav-list { display: flex; gap: 44px; list-style: none; }
+.nav-list a {
+  font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--paper); text-decoration: none; opacity: .5;
+  transition: opacity .3s;
+}
+.nav-list a:hover { opacity: 1; }
+
+/* ─── SIDE DOTS ───────────────────────────────────────── */
+#sdots {
+  position: fixed; right: 36px; top: 50%;
+  transform: translateY(-50%);
+  z-index: 800; display: flex; flex-direction: column; gap: 14px;
+}
+.sdot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: rgba(240,237,232,.2);
+  border: none; cursor: none;
+  transition: background .3s, transform .3s;
+}
+.sdot.on { background: var(--paper); transform: scale(1.5); }
+
+/* ─── SECTION BASE ────────────────────────────────────── */
+.panel { position: relative; overflow: hidden; }
+
+/* ─── § HERO ──────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 48px 80px;
+  background: var(--ink);
+}
+
+/* faint coffee bg */
+#hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: url("https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1800&q=60&auto=format") center/cover;
+  filter: grayscale(100%) brightness(.055);
+  transform: scale(1.04);
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-size: 9px; letter-spacing: .55em; text-transform: uppercase;
+  color: var(--ash); margin-bottom: 52px;
+  opacity: 0; animation: fadeup .9s ease .4s forwards;
+}
+
+.hero-name {
+  font-size: clamp(68px, 11.5vw, 156px);
+  font-weight: 100; letter-spacing: .12em;
+  text-transform: uppercase; line-height: .88;
+  overflow: hidden;
+}
+.hero-name-line {
+  display: block;
+  opacity: 0; transform: translateY(64px);
+  animation: riseup 1.3s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-name-line:nth-child(1) { animation-delay: .6s; }
+.hero-name-line:nth-child(2) {
+  animation-delay: .82s;
+  font-size: .46em; font-weight: 200; letter-spacing: .55em;
+  color: var(--ash); margin-top: 22px; font-style: italic;
+}
+
+.hero-rule {
+  width: 1px; height: 72px;
+  background: linear-gradient(to bottom, transparent, var(--wire), transparent);
+  margin: 56px auto;
+  opacity: 0; animation: fadein 1s ease 1.7s forwards;
+}
+
+.hero-sub {
+  font-size: 14px; font-weight: 300; letter-spacing: .06em;
+  color: var(--mist); line-height: 1.9; max-width: 380px;
+  opacity: 0; animation: fadeup .9s ease 1.9s forwards;
+}
+
+.hero-scroll-hint {
+  position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  opacity: 0; animation: fadein 1s ease 2.8s forwards;
+  z-index: 1;
+}
+.hero-scroll-hint span {
+  font-size: 8px; letter-spacing: .5em; text-transform: uppercase; color: var(--ash);
+}
+.scroll-tick {
+  width: 1px; height: 44px;
+  background: linear-gradient(to bottom, var(--ash), transparent);
+  animation: tickpulse 2.2s ease-in-out infinite;
+}
+
+/* ─── § ABOUT ─────────────────────────────────────────── */
+#about {
+  display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh;
+}
+.about-img {
+  position: relative; overflow: hidden;
+}
+.about-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(25%) brightness(.75) contrast(1.1);
+  transform: scale(1.06);
+  transition: transform 1.6s cubic-bezier(.25,.46,.45,.94);
+}
+.about-img.in img { transform: scale(1); }
+.about-img::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to right, transparent 55%, var(--ink));
+}
+.about-text {
+  background: var(--ink);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 100px 72px;
+}
+
+/* ─── § CRAFT ─────────────────────────────────────────── */
+#craft {
+  min-height: 100vh;
+  display: flex; align-items: flex-end;
+  padding: 80px;
+}
+#craft-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+#craft-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(15%) brightness(.28) contrast(1.2);
+}
+#craft-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(5,5,5,.9) 0%, rgba(5,5,5,.1) 60%);
+}
+.craft-body-wrap { position: relative; z-index: 1; max-width: 720px; }
+.craft-statement {
+  font-size: clamp(44px, 6.5vw, 96px);
+  font-weight: 100; line-height: .98; letter-spacing: .02em;
+  margin-bottom: 40px;
+}
+.craft-prose {
+  font-size: 15px; color: var(--mist); line-height: 1.85; max-width: 460px;
+}
+
+/* ─── § MENU ──────────────────────────────────────────── */
+#menu {
+  background: var(--ink);
+  padding: 110px 80px;
+}
+.menu-top {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 36px; margin-bottom: 0;
+}
+.menu-note {
+  font-size: 12px; color: var(--ash); text-align: right;
+  max-width: 220px; line-height: 1.7; letter-spacing: .04em;
+}
+.menu-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--edge); gap: 1px;
+}
+.menu-card {
+  background: var(--ink);
+  padding: 44px 44px 48px;
+  display: flex; flex-direction: column; gap: 14px;
+  transition: background .35s;
+}
+.menu-card:hover { background: var(--surface); }
+.menu-card img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  filter: grayscale(45%) contrast(1.1);
+  margin-bottom: 10px;
+  transition: filter .5s;
+}
+.menu-card:hover img { filter: grayscale(10%) contrast(1.1); }
+.card-num {
+  font-size: 9px; letter-spacing: .4em; text-transform: uppercase; color: var(--ash);
+}
+.card-name {
+  font-size: 21px; font-weight: 200; letter-spacing: .04em;
+}
+.card-desc {
+  font-size: 13px; color: var(--ash); line-height: 1.75; flex: 1;
+}
+.card-price {
+  font-size: 17px; font-weight: 200;
+  color: var(--gold); letter-spacing: .06em;
+  margin-top: 6px;
+}
+
+/* ─── § SPACE ─────────────────────────────────────────── */
+#space {
+  background: var(--deep);
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 0; min-height: 100vh; align-items: center;
+  padding: 0;
+}
+.space-gallery {
+  display: grid; grid-template-rows: 1fr 1fr; height: 100vh;
+}
+.space-gallery-top { overflow: hidden; }
+.space-gallery-top img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(20%) brightness(.8);
+  transition: transform 1.4s ease;
+}
+.space-gallery-top:hover img { transform: scale(1.04); }
+.space-gallery-bot {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+}
+.space-gallery-bot div { overflow: hidden; }
+.space-gallery-bot img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(30%) brightness(.75);
+  transition: transform 1.4s ease;
+}
+.space-gallery-bot div:hover img { transform: scale(1.05); }
+.space-text {
+  padding: 80px 72px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.space-pull {
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 100; line-height: 1.25; letter-spacing: .02em;
+  font-style: italic; margin-bottom: 40px;
+}
+
+/* ─── § VISIT ─────────────────────────────────────────── */
+#visit {
+  min-height: 100vh; background: var(--ink);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 120px 48px; text-align: center;
+  position: relative;
+}
+/* ghost background text */
+#visit::before {
+  content: 'VISIT';
+  position: absolute;
+  font-size: clamp(200px, 28vw, 360px);
+  font-weight: 100; letter-spacing: .05em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--surface);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none; white-space: nowrap;
+  z-index: 0;
+}
+.visit-inner { position: relative; z-index: 1; }
+.visit-headline {
+  font-size: clamp(56px, 9vw, 120px);
+  font-weight: 100; letter-spacing: .1em;
+  text-transform: uppercase; line-height: .9;
+  margin-bottom: 72px;
+}
+.visit-table {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  background: var(--edge); gap: 1px;
+  max-width: 780px; width: 100%; margin: 0 auto 64px;
+}
+.visit-cell {
+  background: var(--ink); padding: 40px 28px;
+}
+.vcell-label {
+  font-size: 8px; letter-spacing: .5em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 18px; display: block;
+}
+.vcell-val {
+  font-size: 15px; font-weight: 300; color: var(--mist); line-height: 1.75;
+}
+.btn-visit {
+  display: inline-block; padding: 18px 60px;
+  border: 1px solid rgba(240,237,232,.35);
+  font-size: 10px; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--paper); text-decoration: none;
+  transition: background .4s, color .4s, border-color .4s;
+  cursor: none;
+}
+.btn-visit:hover {
+  background: var(--paper); color: var(--ink); border-color: var(--paper);
+}
+
+/* ─── FOOTER ──────────────────────────────────────────── */
+footer {
+  background: var(--deep);
+  border-top: 1px solid var(--edge);
+  padding: 36px 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.ft-brand {
+  font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--ash);
+}
+.ft-line { font-size: 10px; color: var(--wire); letter-spacing: .08em; }
+.ft-ig {
+  font-size: 10px; letter-spacing: .2em; color: var(--ash); text-decoration: none;
+  transition: color .3s;
+}
+.ft-ig:hover { color: var(--paper); }
+
+/* ─── SHARED COMPONENT STYLES ─────────────────────────── */
+.eyebrow {
+  font-size: 9px; letter-spacing: .5em; text-transform: uppercase;
+  color: var(--gold); display: block; margin-bottom: 28px;
+}
+.eyebrow-line {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 28px;
+}
+.eyebrow-line::before {
+  content: ''; display: block; width: 28px; height: 1px; background: var(--gold);
+}
+.eyebrow-line span {
+  font-size: 9px; letter-spacing: .5em; text-transform: uppercase; color: var(--gold);
+}
+.display {
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 100; line-height: 1.08; letter-spacing: .02em;
+  margin-bottom: 32px;
+}
+.prose {
+  font-size: 15px; font-weight: 300; color: var(--mist);
+  line-height: 1.9; max-width: 420px;
+}
+.stats { display: flex; gap: 52px; margin-top: 52px; padding-top: 48px; border-top: 1px solid var(--edge); }
+.stat-n { font-size: 40px; font-weight: 100; display: block; letter-spacing: -.01em; }
+.stat-l { font-size: 9px; letter-spacing: .3em; text-transform: uppercase; color: var(--ash); margin-top: 6px; display: block; }
+
+/* ─── ANIMATE ON SCROLL ───────────────────────────────── */
+[data-a] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .85s ease, transform .85s ease;
+}
+[data-a="img"] { transform: scale(.97); }
+[data-a].show { opacity: 1; transform: translateY(0) scale(1); }
+[data-d="1"] { transition-delay: .1s; }
+[data-d="2"] { transition-delay: .2s; }
+[data-d="3"] { transition-delay: .32s; }
+[data-d="4"] { transition-delay: .46s; }
+[data-d="5"] { transition-delay: .6s; }
+
+/* ─── KEYFRAMES ───────────────────────────────────────── */
+@keyframes fadeup  { from { opacity:0; transform:translateY(18px);} to {opacity:1;transform:translateY(0);} }
+@keyframes riseup  { from { opacity:0; transform:translateY(64px);} to {opacity:1;transform:translateY(0);} }
+@keyframes fadein  { from { opacity:0; } to { opacity:1; } }
+@keyframes tickpulse {
+  0%,100% { opacity:.25; transform: scaleY(.8); }
+  50%      { opacity:1;   transform: scaleY(1); }
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  #about, #space { grid-template-columns: 1fr; }
+  .about-img { height: 55vw; }
+  .about-img::after { background: linear-gradient(to top, var(--ink) 0%, transparent 50%); }
+  .menu-grid { grid-template-columns: 1fr; }
+  .visit-table { grid-template-columns: 1fr; }
+  #visit::before { display: none; }
+  nav { padding: 24px 28px; }
+  .nav-list { display: none; }
+  .about-text, .space-text { padding: 56px 32px; }
+  #menu { padding: 72px 24px; }
+  .menu-card { padding: 32px 28px 36px; }
+  .menu-top { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .menu-note { text-align: left; }
+  footer { flex-direction: column; gap: 16px; text-align: center; }
+  #craft { padding: 48px 32px; }
+  .space-gallery { height: 60vw; }
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+
+<!-- Nav -->
+<nav>
+  <a class="nav-brand" href="#">Phumjai Namsanur</a>
+  <ul class="nav-list">
+    <li><a href="#about">Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#space">Space</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- Side dots -->
+<div id="sdots">
+  <button class="sdot on" data-s="hero"></button>
+  <button class="sdot"    data-s="about"></button>
+  <button class="sdot"    data-s="craft"></button>
+  <button class="sdot"    data-s="menu"></button>
+  <button class="sdot"    data-s="space"></button>
+  <button class="sdot"    data-s="visit"></button>
+</div>
+
+<!-- ══ HERO ════════════════════════════════════════════════ -->
+<section class="panel" id="hero">
+  <div id="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Bangkok — Specialty Coffee — Est. 2019</p>
+    <h1 class="hero-name">
+      <span class="hero-name-line">Phumjai</span>
+      <span class="hero-name-line">Namsanur</span>
+    </h1>
+    <div class="hero-rule"></div>
+    <p class="hero-sub">A space carved from intention. A cup made with absolute care. Stillness, served daily.</p>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-tick"></div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ═══════════════════════════════════════════════ -->
+<section class="panel" id="about">
+  <div class="about-img">
+    <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1000&q=85&auto=format" alt="Single-origin coffee beans">
+  </div>
+  <div class="about-text">
+    <div class="eyebrow-line" data-a data-d="1"><span>01 — Our Story</span></div>
+    <h2 class="display" data-a data-d="2">
+      Sourced with<br>quiet authority.
+    </h2>
+    <p class="prose" data-a data-d="3">
+      Phumjai Namsanur was born from a reverence for the bean. We trace every lot to its origin, partner with roasters who share our obsession, and pour each cup as though it may be the finest thing you taste today. Because it might be.
+    </p>
+    <div class="stats" data-a data-d="4">
+      <div>
+        <span class="stat-n" data-count="12">0</span>
+        <span class="stat-l">Origins</span>
+      </div>
+      <div>
+        <span class="stat-n" data-count="6">0</span>
+        <span class="stat-l">Roasters</span>
+      </div>
+      <div>
+        <span class="stat-n" data-count="1">0</span>
+        <span class="stat-l">Standard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CRAFT ═══════════════════════════════════════════════ -->
+<section class="panel" id="craft">
+  <div id="craft-bg">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1800&q=80&auto=format" alt="Coffee being brewed">
+  </div>
+  <div class="craft-body-wrap">
+    <div class="eyebrow-line" data-a data-d="1"><span>02 — The Process</span></div>
+    <h2 class="craft-statement" data-a data-d="2">
+      The art<br>is in the<br>waiting.
+    </h2>
+    <p class="craft-prose" data-a data-d="3">
+      Patience is our technique. From the first crack of roast to the last note on your palate, our baristas move with the quiet confidence of those who have mastered their medium. No shortcuts. No shortcuts ever.
+    </p>
+  </div>
+</section>
+
+<!-- ══ MENU ════════════════════════════════════════════════ -->
+<section class="panel" id="menu">
+  <div class="menu-top">
+    <div>
+      <span class="eyebrow" data-a data-d="1">03 — Signature Offerings</span>
+      <h2 class="display" style="margin-bottom:0" data-a data-d="2">The Menu</h2>
+    </div>
+    <p class="menu-note" data-a data-d="3">Seasonal rotations.<br>Enduring standards.<br>All exceptional.</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" data-a data-d="1">
+      <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80&auto=format" alt="Black Espresso">
+      <span class="card-num">No. 01</span>
+      <h3 class="card-name">Black Espresso</h3>
+      <p class="card-desc">A double ristretto pulled long. Dark chocolate, cedar bark, and a citrus finish that lingers longer than expected.</p>
+      <span class="card-price">฿ 85</span>
+    </div>
+    <div class="menu-card" data-a data-d="2">
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=80&auto=format" alt="Flat White">
+      <span class="card-num">No. 02</span>
+      <h3 class="card-name">Silkened Flat White</h3>
+      <p class="card-desc">Microfoam textured to a whisper. Our house blend and single-origin milk meet in a cup of pure, warm harmony.</p>
+      <span class="card-price">฿ 120</span>
+    </div>
+    <div class="menu-card" data-a data-d="3">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80&auto=format" alt="Cold Noir">
+      <span class="card-num">No. 03</span>
+      <h3 class="card-name">Cold Noir</h3>
+      <p class="card-desc">Cold-dripped sixteen hours. Smooth as obsidian, intense as midnight. Served over a single sphere of hand-cut ice.</p>
+      <span class="card-price">฿ 140</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPACE ═══════════════════════════════════════════════ -->
+<section class="panel" id="space">
+  <div class="space-gallery" data-a="img">
+    <div class="space-gallery-top">
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=1000&q=80&auto=format" alt="Coffee shop interior">
+    </div>
+    <div class="space-gallery-bot">
+      <div>
+        <img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=600&q=80&auto=format" alt="Interior detail">
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=80&auto=format" alt="Coffee and space">
+      </div>
+    </div>
+  </div>
+  <div class="space-text">
+    <div class="eyebrow-line" data-a data-d="1"><span>04 — The Space</span></div>
+    <p class="space-pull" data-a data-d="2">
+      "A room that lets<br>you think. A cup that<br>lets you feel."
+    </p>
+    <p class="prose" data-a data-d="3">
+      Our interiors speak in materials — raw concrete, aged oak, brushed steel, and light that arrives only when invited. The space was designed to disappear, so that what remains is only you, your thoughts, and your coffee.
+    </p>
+  </div>
+</section>
+
+<!-- ══ VISIT ═══════════════════════════════════════════════ -->
+<section class="panel" id="visit">
+  <div class="visit-inner">
+    <h2 class="visit-headline" data-a>
+      Come<br>in.
+    </h2>
+    <div class="visit-table" data-a data-d="2">
+      <div class="visit-cell">
+        <span class="vcell-label">Location</span>
+        <p class="vcell-val">Sukhumvit Soi 31<br>Bangkok 10110</p>
+      </div>
+      <div class="visit-cell">
+        <span class="vcell-label">Hours</span>
+        <p class="vcell-val">Mon – Fri<br>7:00 – 19:00<br><br>Sat – Sun<br>8:00 – 20:00</p>
+      </div>
+      <div class="visit-cell">
+        <span class="vcell-label">Contact</span>
+        <p class="vcell-val">+66 2 000 0000<br>hello@phumjai.co<br><br>Walk-ins welcome.<br>Groups: book ahead.</p>
+      </div>
+    </div>
+    <a class="btn-visit" href="#" data-a data-d="3">Reserve Your Seat</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="ft-brand">Phumjai Namsanur © 2024</span>
+  <span class="ft-line">Bangkok's quiet corner of exceptional coffee.</span>
+  <a class="ft-ig" href="#">@phumjai.coffee</a>
+</footer>
+
+<script>
+/* ── Cursor ─────────────────────────────────────────── */
+const dot  = document.getElementById('cur-dot');
+const ring = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+(function tick() {
+  dot.style.cssText  = `left:${mx}px;top:${my}px`;
+  rx += (mx - rx) * .13;
+  ry += (my - ry) * .13;
+  ring.style.cssText = `left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(tick);
+})();
+
+document.querySelectorAll('a,button,.menu-card,.btn-visit').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+});
+
+/* ── Side dots ──────────────────────────────────────── */
+const sectionIds = ['hero','about','craft','menu','space','visit'];
+const dots = document.querySelectorAll('.sdot');
+
+dots.forEach((d, i) => {
+  d.addEventListener('click', () => {
+    document.getElementById(sectionIds[i]).scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+const dotObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const i = sectionIds.indexOf(e.target.id);
+      if (i < 0) return;
+      dots.forEach(d => d.classList.remove('on'));
+      dots[i].classList.add('on');
+    }
+  });
+}, { threshold: .45 });
+
+sectionIds.forEach(id => {
+  const el = document.getElementById(id);
+  if (el) dotObs.observe(el);
+});
+
+/* ── Scroll reveal ──────────────────────────────────── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('show');
+      revObs.unobserve(e.target);
+    }
+  });
+}, { threshold: .15 });
+
+document.querySelectorAll('[data-a]').forEach(el => revObs.observe(el));
+
+/* Image reveal on about ─────────────────────────────── */
+const aboutImg = document.querySelector('.about-img');
+if (aboutImg) {
+  const imgObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { aboutImg.classList.add('in'); imgObs.unobserve(e.target); } });
+  }, { threshold: .25 });
+  imgObs.observe(aboutImg);
+}
+
+/* ── Count-up ───────────────────────────────────────── */
+function countUp(el, target, dur = 1400) {
+  let v = 0;
+  const step = target / (dur / 16);
+  const t = setInterval(() => {
+    v = Math.min(v + step, target);
+    el.textContent = Math.round(v);
+    if (v >= target) clearInterval(t);
+  }, 16);
+}
+
+const statObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('[data-count]').forEach(el => {
+      countUp(el, +el.dataset.count);
+    });
+    statObs.unobserve(e.target);
+  });
+}, { threshold: .5 });
+
+const aboutSec = document.getElementById('about');
+if (aboutSec) statObs.observe(aboutSec);
+</script>
+</body>
+</html>
